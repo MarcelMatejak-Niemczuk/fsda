@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Chat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header id="baner">
+    <h2>Chat</h2>
+</header>
+
+<aside id="right">
+
+    <h3>Chaty</h3>
+
+    <ul>
+        <li>Ogólny</li>
+        <li>Tematyczne
+            <ol>
+                <li>Turystyczny</li>
+                <li>Żeglarski</li>
+                <li>Filatelistyczny</li>
+                <li>Hodowla zwierzątek domowych</li>
+            </ol>
+        </li>
+    </ul>
+
+    <h3>Uczestnicy</h3>
+
+    <p>Jolanta Nowak</p>
+    <img src="Jolka.jpg" alt="Jolanta Nowak">
+
+    <p>Krzysztof Łukasiński</p>
+    <img src="Krzysiek.jpg" alt="Krzysztof Łukasiński">
+
+</aside>
+
+<main id="glowny">
+
+    <section id="chat">
+
+        <section class="jolanta">
+            <img src="Jolka.jpg" alt="Jolanta Nowak">
+            <p>Cześć idziesz jutro do kina?</p>
+        </section>
+
+        <section class="krzysztof">
+            <img src="Krzysiek.jpg" alt="Krzysztof Łukasiński">
+            <p>Tak! A ty?</p>
+        </section>
+
+    </section>
+
+    <br>
+
+    <label>Wpisz wiadomość:</label>
+    <input type="text" id="wiadomosc">
+    <button onclick="wyslij()">Wyślij</button>
+
+    <br><br>
+
+    <button onclick="losowa()">Generuj losową odpowiedź</button>
+
+</main>
+
+<footer>
+    <h5>Chat wykonał: 000000000000000000009</h5>
+</footer>
+
+<script>
+    function wyslij(){
+        const text = document.getElementById('wiadomosc').value
+        const blok = `
+    <section class="jolanta">
+        <img src="Jolka.jpg" alt="Jolanta">
+        <p>${text}</p>
+    </section>
+    `;
+        document.getElementById("chat").innerHTML += blok
+    }
+
+    function losowa(){
+    const odpowiedzi = [
+        "Super!",
+        "Nie mogę się doczekać.",
+        "Może innym razem?",
+        "Brzmi dobrze!",
+        "O której godzinie?"
+    ];
+    const los = odpowiedzi[Math.floor(Math.random() * odpowiedzi.length)];
+    const blok = `
+    <section class="krzysztof">
+        <img src="Krzysiek.jpg" alt="Krzysztof">
+        <p>${los}</p>
+    </section>
+    `;
+    document.getElementById("chat").innerHTML += blok;
+}
+</script>
+
+
+</body>
+</html>
